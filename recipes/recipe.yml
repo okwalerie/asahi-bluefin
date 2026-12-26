@@ -137,11 +137,6 @@ modules:
     auto-update: false
     auto-upgrade: false
 
-  # Kept manual while we evaluate whether a second user package manager earns
-  # its keep next to Brew. The module otherwise creates its own update timer.
-  - type: soar
-    auto-upgrade: false
-
   - type: default-flatpaks@v2
     configurations:
       # bazaar intentionally manages the system flatpak installation. bluefin

@@ -71,7 +71,7 @@ using fixed urls avoids the fonts module's normal unpinned =latest= lookup. the
 upstream archives still do not carry a checksum in the bluebuild recipe schema,
 so this is pinned-by-version rather than fully content-addressed.
 
-* chezmoi, justfiles, and soar
+* chezmoi and justfiles
 
 chezmoi =2.70.5= is available as a fedora 44 aarch64 package and is installed
 through dnf before bluebuild's chezmoi module runs. the module sees the existing
@@ -98,11 +98,9 @@ the justfiles module provides five real =blujust= recipes:
 - =blujust enable-cowork= grants the current user kvm group membership;
 - =blujust verify= inventories image packages and flatpaks.
 
-soar is installed as a reversible experiment, with its automatic upgrade timer
-disabled. it downloads portable applications from its own mutable package
-universe, which overlaps conceptually with brew. if it does not demonstrate a
-clear advantage, removing it is preferable to maintaining two user package
-managers: https://blue-build.org/reference/modules/soar/
+the image no longer includes the experimental soar package manager. the
+bluebuild module writes toml, but soar 0.15 requires stav for that command.
+brew remains the user package manager shipped in the image.
 
 * rejected module and kernel ideas
 
@@ -164,7 +162,6 @@ gsettings get org.gnome.desktop.input-sources sources
 gsettings get org.gnome.desktop.input-sources xkb-options
 fc-match 'JetBrainsMono Nerd Font'
 blujust status
-soar --version
 systemctl --user status chezmoi-init.service chezmoi-update.timer
 #+end_src
 
